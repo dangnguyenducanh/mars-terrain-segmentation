@@ -1,0 +1,7 @@
+numpy
+pandas
+pillow
+datasets
+torch
+segmentation-models-pytorch
+gradio
