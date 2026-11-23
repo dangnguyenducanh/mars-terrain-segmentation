@@ -22,5 +22,5 @@ if __name__ == "__main__":
     res = pd.DataFrame(rows)
     RUNS.mkdir(exist_ok=True)
     out = RUNS / "results.csv"
-    res.to_csv(out, mode="a", header=not out.exists(), index=False)
+    (pd.concat([pd.read_csv(out), res]) if out.exists() else res).to_csv(out, index=False)  # columns may differ per model
     print(res.round(4).to_string(index=False))

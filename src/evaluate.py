@@ -45,7 +45,7 @@ def main(run_dir, size=512):
         pd.DataFrame(sand).sort_values("sand_recall").to_csv(run_dir / f"sand_misses_{split}.csv", index=False)
     res = pd.DataFrame(rows)
     out = RUNS / "results.csv"
-    res.to_csv(out, mode="a", header=not out.exists(), index=False)
+    (pd.concat([pd.read_csv(out), res]) if out.exists() else res).to_csv(out, index=False)  # columns may differ per model
     print(res.round(4).to_string(index=False))
 
 

@@ -58,14 +58,17 @@ to the free VRAM minus a 3 GB margin. `--limit 200 --epochs 1` is the smoke test
 |---|---|---|---|---|---|---|---|
 | All soil (baseline) | test_min3 | 0.514 | 0 | 0 | 0 | 0.128 | 0.514 |
 | All soil (baseline) | test_min1 | 0.459 | 0 | 0 | 0 | 0.115 | 0.459 |
-| DeepLabV3+ R50 | test_min3 | pending | | | | | |
+| DeepLabV3+ R50, smoke (180 imgs, 1 epoch) | test_min3 | 0.897 | 0.859 | 0.787 | 0.000 | 0.635 | 0.923 |
+| DeepLabV3+ R50, smoke (180 imgs, 1 epoch) | test_min1 | 0.820 | 0.726 | 0.636 | 0.001 | 0.546 | 0.851 |
+| DeepLabV3+ R50, full | test_min3 | pending | | | | | |
 | AI4Mars paper (DeepLabv3+) | Curiosity NAVCAM test | | | | | | ≈0.967 |
 
 ## Done criteria
 
 - [x] Data downloaded: 18,130 train rows and 3 × 322 test rows.
 - [x] Metric self-check, and the baseline in `runs/results.csv`.
-- [ ] Smoke train (`--limit 200 --epochs 1`) runs end to end, including `evaluate.py`.
+- [x] Smoke train (`--limit 200 --epochs 1`) runs end to end, including `evaluate.py`. It took about 11 s
+  per 180 images on a shared GPU, so a full epoch is about 20 min and 20 epochs about 6–7 h.
 - [ ] Full run that beats the baseline mIoU, with the confusion matrix (expect sand↔soil and big rock↔bedrock).
 - [ ] Sand-miss review: what the worst 20 images have in common (lighting, texture, distance).
 - [ ] Gradio overlay screenshot in the README.

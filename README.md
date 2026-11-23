@@ -15,7 +15,12 @@ excluded.
 |---|---|---|---|---|---|---|---|
 | All soil (baseline) | test_min3 | 0.514 | 0 | 0 | 0 | 0.128 | 0.514 |
 | All soil (baseline) | test_min1 | 0.459 | 0 | 0 | 0 | 0.115 | 0.459 |
-| DeepLabV3+ ResNet-50 | test_min3 | _TBD_ | | | | | |
+| DeepLabV3+ ResNet-50, smoke run (180 images, 1 epoch) | test_min3 | 0.897 | 0.859 | 0.787 | 0.000 | 0.635 | 0.923 |
+| DeepLabV3+ ResNet-50, smoke run (180 images, 1 epoch) | test_min1 | 0.820 | 0.726 | 0.636 | 0.001 | 0.546 | 0.851 |
+| DeepLabV3+ ResNet-50, full run | test_min3 | _TBD_ | | | | | |
+
+The smoke run only proves the pipeline works end to end. Full training (18k images, 20 epochs) is the
+next step.
 
 Every run appends its rows to `runs/results.csv`.
 
