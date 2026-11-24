@@ -15,12 +15,18 @@ excluded.
 |---|---|---|---|---|---|---|---|
 | All soil (baseline) | test_min3 | 0.514 | 0 | 0 | 0 | 0.128 | 0.514 |
 | All soil (baseline) | test_min1 | 0.459 | 0 | 0 | 0 | 0.115 | 0.459 |
-| DeepLabV3+ ResNet-50, smoke run (180 images, 1 epoch) | test_min3 | 0.897 | 0.859 | 0.787 | 0.000 | 0.635 | 0.923 |
-| DeepLabV3+ ResNet-50, smoke run (180 images, 1 epoch) | test_min1 | 0.820 | 0.726 | 0.636 | 0.001 | 0.546 | 0.851 |
-| DeepLabV3+ ResNet-50, full run | test_min3 | _TBD_ | | | | | |
+| **DeepLabV3+ ResNet-50** | test_min3 | **0.986** | **0.943** | **0.974** | 0.395 | **0.825** | 0.986 |
+| **DeepLabV3+ ResNet-50** | test_min1 | 0.916 | 0.809 | 0.866 | 0.112 | 0.676 | 0.927 |
+| AI4Mars paper (DeepLabv3+, Curiosity NAVCAM) | | | | | | | ≈0.967 |
 
-The smoke run only proves the pipeline works end to end. Full training (18k images, 20 epochs) is the
-next step.
+These are 20 epochs on 16k labelled images, scored at full 1024×1024 resolution against expert labels.
+
+- **Sand.** Sand IoU is 0.97 on the strictest test labels. When sand is missed, it's mostly predicted as
+  *bedrock* (54 of 78 hard images in test_min1), not soil.
+- **Big rock.** It is 0.04% of labelled pixels. The model finds 96.6% of big-rock pixels on test_min3, but
+  its IoU is 0.40 because of false alarms: a 0.4% spill from bedrock alone outweighs all the true big rock.
+
+![Curiosity navcam, expert labels and model prediction for three test_min3 images](docs/img/terrain.png)
 
 Every run appends its rows to `runs/results.csv`.
 
@@ -34,7 +40,8 @@ pip install -r requirements.txt
 python src/metrics.py                          # self-check
 python src/baseline.py                         # all-soil baseline
 python src/train.py --epochs 1 --limit 200     # smoke test
-python src/train.py                            # full run (GPU), ends with evaluate
+python src/train.py --run-dir runs/full        # full run (GPU), resumable, ends with evaluate
+python src/figure.py runs/full                  # README figure
 python src/evaluate.py runs/<run>              # re-score; confusion matrix + sand misses
 python src/app.py runs/<run>/model.pt          # Gradio demo
 ```
