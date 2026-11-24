@@ -39,6 +39,18 @@ python src/evaluate.py runs/<run>              # re-score; confusion matrix + sa
 python src/app.py runs/<run>/model.pt          # Gradio demo
 ```
 
+### Train in Docker
+
+Needs the NVIDIA container toolkit. Code, `data/` and `runs/` are bind-mounted, so results land in the repo.
+The container restarts on failure and resumes from `runs/full/last.pt`.
+
+```bash
+./download.sh
+HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose up -d --build   # train in the background
+docker compose logs -f                                             # watch progress
+```
+
+
 ## Layout
 
 ```

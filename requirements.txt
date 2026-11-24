@@ -1,7 +1,7 @@
-numpy
-pandas
-pillow
-datasets
-torch
-segmentation-models-pytorch
-gradio
+numpy==2.4.6
+pandas==2.3.3
+pillow==13.0.0
+datasets==5.2.0
+torch==2.14.1
+segmentation-models-pytorch==0.6.0
+gradio==6.32.0
